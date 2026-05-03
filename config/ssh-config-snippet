@@ -1,0 +1,21 @@
+# Add this block to ~/.ssh/config on your WSL machine.
+# Replace the placeholders with your actual values.
+
+Host YOUR_NAS_HOSTNAME
+    IdentityFile ~/.ssh/id_rsa
+    Port YOUR_SSH_PORT
+    User YOUR_USERNAME
+    SetEnv TERM=xterm
+
+# Notes:
+# - YOUR_NAS_HOSTNAME is whatever name you want to use to refer to the NAS
+#   (it doesn't have to match the actual hostname — it's an alias for SSH).
+# - YOUR_SSH_PORT: Synology NAS uses port 22 by default, but DSM often
+#   exposes SSH on a non-standard port (e.g. 22, 2222, or a custom port
+#   you set in Control Panel > Terminal & SNMP).
+# - SetEnv TERM=xterm: Synology DSM's busybox environment lacks the
+#   tmux-256color terminfo entry, causing backspace and other control keys
+#   to break. xterm is always available.
+# - SSH will reject keys stored on the Windows filesystem (/mnt/c/...) due
+#   to overly permissive file permissions. Store your key under the WSL
+#   native filesystem (~/.ssh/) and run: chmod 600 ~/.ssh/id_rsa
